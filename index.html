@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>UAE Golden Visa Advisor</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">GV</div>
+          <div>
+            <h1>Golden Visa Advisor</h1>
+            <p>UAE eligibility and application planner</p>
+          </div>
+        </div>
+
+        <nav class="nav-list" aria-label="Application sections">
+          <a href="#profile" class="active">Profile</a>
+          <a href="#results">Eligibility</a>
+          <a href="#documents">Documents</a>
+          <a href="#summary">Summary</a>
+        </nav>
+
+        <section class="source-panel">
+          <span>Official guidance</span>
+          <a href="https://u.ae/en/information-and-services/visa-and-emirates-id/residence-visas/golden-visa" target="_blank" rel="noreferrer">
+            UAE Government Golden Visa page
+          </a>
+          <p>Rules vary by emirate and authority. Use this planner before submitting through ICP, GDRFA, TAMM, or the relevant ministry.</p>
+        </section>
+      </aside>
+
+      <section class="workspace">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Long-term UAE residence</p>
+            <h2>Find the strongest Golden Visa route</h2>
+          </div>
+          <button id="printBtn" class="icon-button" type="button" aria-label="Print application summary" title="Print">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M6 14h12v7H6z"/></svg>
+          </button>
+        </header>
+
+        <section class="hero-strip" aria-label="UAE Golden Visa overview">
+          <div class="hero-content">
+            <span>5 or 10 year renewable residence</span>
+            <strong>No sponsor required</strong>
+            <span>Family sponsorship support</span>
+          </div>
+          <div class="skyline" aria-hidden="true">
+            <span></span><span></span><span></span><span></span><span></span>
+          </div>
+        </section>
+
+        <div class="content-grid">
+          <form id="visaForm" class="panel form-panel" autocomplete="on">
+            <section id="profile">
+              <div class="section-heading">
+                <p class="eyebrow">Applicant profile</p>
+                <h3>Core details</h3>
+              </div>
+
+              <div class="field-grid">
+                <label>
+                  Full name
+                  <input id="fullName" name="fullName" type="text" placeholder="Applicant name" />
+                </label>
+                <label>
+                  Nationality
+                  <input id="nationality" name="nationality" type="text" placeholder="Country" />
+                </label>
+                <label>
+                  Emirate for application
+                  <select id="emirate" name="emirate">
+                    <option>Dubai</option>
+                    <option>Abu Dhabi</option>
+                    <option>Sharjah</option>
+                    <option>Ajman</option>
+                    <option>Ras Al Khaimah</option>
+                    <option>Fujairah</option>
+                    <option>Umm Al Quwain</option>
+                  </select>
+                </label>
+                <label>
+                  Current UAE status
+                  <select id="status" name="status">
+                    <option>Outside UAE</option>
+                    <option>Visitor</option>
+                    <option>Resident</option>
+                    <option>Investor or partner</option>
+                    <option>Student</option>
+                  </select>
+                </label>
+              </div>
+            </section>
+
+            <section>
+              <div class="section-heading">
+                <p class="eyebrow">Eligibility route</p>
+                <h3>Choose your strongest category</h3>
+              </div>
+
+              <div class="category-grid" role="radiogroup" aria-label="Golden Visa category">
+                <label class="category-card">
+                  <input type="radio" name="category" value="realEstate" checked />
+                  <span>Real estate investor</span>
+                  <small>Property value AED 2M+</small>
+                </label>
+                <label class="category-card">
+                  <input type="radio" name="category" value="publicInvestment" />
+                  <span>Public investor</span>
+                  <small>Capital AED 2M+ or AED 250K tax</small>
+                </label>
+                <label class="category-card">
+                  <input type="radio" name="category" value="entrepreneur" />
+                  <span>Entrepreneur</span>
+                  <small>Innovative project AED 500K+</small>
+                </label>
+                <label class="category-card">
+                  <input type="radio" name="category" value="executive" />
+                  <span>Executive</span>
+                  <small>Bachelor's, 5 years, AED 50K salary</small>
+                </label>
+                <label class="category-card">
+                  <input type="radio" name="category" value="specialist" />
+                  <span>Specialist talent</span>
+                  <small>Doctors, scientists, creatives, engineers</small>
+                </label>
+                <label class="category-card">
+                  <input type="radio" name="category" value="student" />
+                  <span>Outstanding student</span>
+                  <small>High school 95% or top university GPA</small>
+                </label>
+                <label class="category-card">
+                  <input type="radio" name="category" value="humanitarian" />
+                  <span>Humanitarian / frontline</span>
+                  <small>Recognized service or official recommendation</small>
+                </label>
+              </div>
+            </section>
+
+            <section id="criteriaSection">
+              <div class="section-heading">
+                <p class="eyebrow">Requirements</p>
+                <h3>Enter your evidence</h3>
+              </div>
+              <div id="criteriaFields" class="field-grid"></div>
+            </section>
+          </form>
+
+          <section class="right-column">
+            <article id="results" class="panel result-panel">
+              <div class="score-ring" aria-live="polite">
+                <span id="scoreValue">0%</span>
+                <small>readiness</small>
+              </div>
+              <div>
+                <p class="eyebrow">Assessment</p>
+                <h3 id="resultTitle">Complete your profile</h3>
+                <p id="resultText">Select a route and add the required evidence to estimate whether the application is ready.</p>
+              </div>
+            </article>
+
+            <article id="documents" class="panel">
+              <div class="section-heading">
+                <p class="eyebrow">Checklist</p>
+                <h3>Documents to prepare</h3>
+              </div>
+              <ul id="documentList" class="document-list"></ul>
+            </article>
+
+            <article class="panel timeline-panel">
+              <div class="section-heading">
+                <p class="eyebrow">Planner</p>
+                <h3>Application flow</h3>
+              </div>
+              <ol>
+                <li>Confirm category and emirate-specific authority.</li>
+                <li>Gather attestations, recommendation letters, and insurance.</li>
+                <li>Apply through ICP, GDRFA Dubai, TAMM, or the relevant ministry channel.</li>
+                <li>Complete medical fitness, Emirates ID, and residence stamping steps where required.</li>
+              </ol>
+            </article>
+          </section>
+        </div>
+
+        <section id="summary" class="panel summary-panel">
+          <div class="section-heading">
+            <p class="eyebrow">Generated summary</p>
+            <h3>Application brief</h3>
+          </div>
+          <textarea id="summaryText" readonly aria-label="Generated Golden Visa application summary"></textarea>
+          <div class="actions">
+            <button id="copyBtn" type="button">Copy summary</button>
+            <button id="resetBtn" class="secondary" type="button">Reset form</button>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
